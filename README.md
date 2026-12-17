@@ -40,6 +40,10 @@ Run all required sample outputs:
 python3 campus_guide.py --examples
 ```
 
+## Sample Output
+
+![Student Campus Guide sample output](assets/campus-guide-output.png)
+
 Run tests:
 
 ```bash
