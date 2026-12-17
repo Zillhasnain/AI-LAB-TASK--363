@@ -1,0 +1,38 @@
+Dataset source: https://www.kaggle.com/datasets/uciml/red-wine-quality-cortez-et-al-2009
+Loaded from: /root/work/Task_Week_09/winequality-red.csv
+
+First five rows:
+   fixed acidity  volatile acidity  ...  alcohol  quality
+0            7.4              0.70  ...      9.4        5
+1            7.8              0.88  ...      9.8        5
+2            7.8              0.76  ...      9.8        5
+3           11.2              0.28  ...      9.8        6
+4            7.4              0.70  ...      9.4        5
+
+[5 rows x 12 columns]
+
+Last five rows:
+      fixed acidity  volatile acidity  ...  alcohol  quality
+1594            6.2             0.600  ...     10.5        5
+1595            5.9             0.550  ...     11.2        6
+1596            6.3             0.510  ...     11.0        6
+1597            5.9             0.645  ...     10.2        5
+1598            6.0             0.310  ...     11.0        6
+
+[5 rows x 12 columns]
+
+Shape (rows, columns):
+(1599, 12)
+
+Columns:
+['fixed acidity', 'volatile acidity', 'citric acid', 'residual sugar', 'chlorides', 'free sulfur dioxide', 'total sulfur dioxide', 'density', 'pH', 'sulphates', 'alcohol', 'quality']
+
+Selected prediction target:
+quality
+
+Candidate input features:
+['fixed acidity', 'volatile acidity', 'citric acid', 'residual sugar', 'chlorides', 'free sulfur dioxide', 'total sulfur dioxide', 'density', 'pH', 'sulphates', 'alcohol']
+
+Data checks:
+Missing values: 0
+Duplicate rows: 240

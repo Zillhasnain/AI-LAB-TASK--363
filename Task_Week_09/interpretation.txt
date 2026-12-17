@@ -1,0 +1,36 @@
+Prediction target
+-----------------
+quality
+
+Why quality is suitable
+-----------------------
+quality is a numeric wine quality score recorded for each row. It can be treated
+as a regression target because its values are numerical. It could alternatively
+be converted into categories, but no model or encoding is needed for Lab 9.
+
+Candidate input features
+------------------------
+fixed acidity
+volatile acidity
+citric acid
+residual sugar
+chlorides
+free sulfur dioxide
+total sulfur dioxide
+density
+pH
+sulphates
+alcohol
+
+Dataset check / edge case
+-------------------------
+The CSV uses semicolons instead of commas, so pandas.read_csv must use sep=";".
+The script checks for missing values. It also reports duplicate rows. This is
+the main data-loading edge case to explain and test.
+
+Viva-ready explanation
+----------------------
+A row represents one red-wine sample. A feature is an input physicochemical
+measurement, while the target is the quality score that would be predicted.
+Machine learning is the process of learning patterns from examples. This lab
+uses supervised regression vocabulary, but it does not train a model.

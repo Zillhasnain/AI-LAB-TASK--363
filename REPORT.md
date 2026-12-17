@@ -1,108 +1,52 @@
-# Lab 8 - Student Campus Guide Report
+# Lab 9 - Machine Learning Introduction Report
 
-## 1. Problem and Agent Design
+## 1. Dataset
 
-The agent receives one short student query and chooses a relevant campus service. It also
-prints a route from the Helpdesk. The services are Library, Registration, Cafeteria, and
-Clinic.
+The selected dataset is Red Wine Quality. It contains physicochemical measurements
+for 1599 red-wine samples. The source is the Kaggle Red Wine Quality dataset,
+which is derived from the UCI Wine Quality dataset.
 
-## 2. PEAS Specification
+This dataset differs from the instructor's House Data demonstration.
 
-| Component | Description |
+## 2. Data Loading
+
+The CSV uses semicolon separators, so the script uses:
+
+```python
+pd.read_csv("winequality-red.csv", sep=";", quotechar='"')
+```
+
+The DataFrame is inspected with `head()`, `tail()`, `shape`, and `columns`.
+
+## 3. Prediction Design
+
+| Role | Column |
 |---|---|
-| Performance measure | Correct service identification, valid shortest route, and sensible fallback |
-| Environment | Small, static, fully observable campus graph |
-| Actuators | Text response, route display, and interactive input |
-| Sensors | Student text entered through the command line |
+| Target | `quality` |
+| Features | fixed acidity, volatile acidity, citric acid, residual sugar, chlorides, free sulfur dioxide, total sulfur dioxide, density, pH, sulphates, alcohol |
 
-The agent is a goal-based, rule-based program operating in a static and deterministic
-environment. It is also partially rule-based and partially search-based.
+Each row represents one red-wine sample. The target is the numeric quality score
+for that sample. The feature columns are the numeric measurements that could be
+used as inputs in a later regression problem.
 
-## 3. Graph
+No machine learning model is trained in this lab.
 
-```text
-                 Library
-                /       \
-Helpdesk -------            Clinic
-   |      \             /
-   |       \ Cafeteria /
-   |             \   /
-Registration ---- Administration
-```
+## 4. Edge Case and Verification
 
-The graph has six nodes: Helpdesk, Library, Registration, Cafeteria, Clinic, and
-Administration. It is implemented as an undirected adjacency dictionary in
-`campus_guide.py`.
+The semicolon delimiter is a loading edge case. The script also verifies whether
+the dataframe has missing values and reports duplicate rows.
 
-## 4. Keyword-to-Service Mapping
+The expected evidence is:
 
-| Service | Example keywords | Short response |
-|---|---|---|
-| Library | library, books, borrow, study | Books, borrowing, and study spaces |
-| Registration | registration, register, admission, enrollment, course | Enrollment and admission paperwork |
-| Cafeteria | cafeteria, canteen, food, lunch, meal | Meals and dining services |
-| Clinic | clinic, medical, doctor, health, medicine | Basic medical and health support |
+- first five rows
+- last five rows
+- shape: `(1599, 12)`
+- 12 column names
+- target and candidate feature list
 
-## 5. Algorithm
+## 5. Viva Explanation
 
-The input is converted to lowercase and punctuation is removed. It is then split into
-tokens. The program counts matching keywords for each service and selects the service with
-the highest score. If no keyword matches, it returns a fallback message.
-
-BFS starts at the Helpdesk and expands neighbors in first-in, first-out order. It finds a
-shortest route to the destination and also records the visited trace.
-
-## 6. Recognized and Unknown Test Evidence
-
-```text
-Query: I need help with the library
-The Library provides books, borrowing, and study spaces.
-Route: Helpdesk -> Library
-BFS visited: Helpdesk -> Library -> Registration -> Cafeteria
-
-Query: Where is the registration office?
-The Registration Office handles course enrollment and admission paperwork.
-Route: Helpdesk -> Registration
-BFS visited: Helpdesk -> Library -> Registration -> Cafeteria -> Clinic
-
-Query: I am hungry and need food
-The Cafeteria provides meals and student dining services.
-Route: Helpdesk -> Cafeteria
-BFS visited: Helpdesk -> Library -> Registration -> Cafeteria -> Clinic -> Administration
-
-Query: I need to visit the medical clinic
-The Clinic provides basic medical and health support.
-Route: Helpdesk -> Library -> Clinic
-BFS visited: Helpdesk -> Library -> Registration -> Cafeteria -> Clinic -> Administration
-
-Query: Where can I rent a bicycle?
-Sorry, I could not recognize a campus service. Try library, registration, cafeteria, or clinic.
-```
-
-The registration office route is directly adjacent to Helpdesk, so the shortest route is
-`Helpdesk -> Registration`. The BFS visited trace may differ in detail, but every route
-and adjacency in the program is valid.
-
-## 7. Labs 1-7 Revision Checklist
-
-- [x] AI paradigms: rule-based and search-based agent
-- [x] Intelligent agents and PEAS
-- [x] Environment classification
-- [x] Graph representation
-- [x] Breadth-first search
-- [x] Basic text preprocessing and tokenization
-- [x] Dictionary-based knowledge representation
-- [x] Rule-based decision making
-- [x] Testing with recognized and unrecognized inputs
-
-## 8. Viva Explanation
-
-The agent normalizes the student's words and applies keyword rules to identify a service.
-BFS represents the campus as a graph and searches neighbor by neighbor for a shortest
-route. The fallback prevents a crash when no known service keyword is found.
-
-## 9. Reflection
-
-- **Easiest topic:** Basic text normalization and dictionary keyword matching.
-- **Most debugging:** Keeping graph names consistent and validating route adjacency.
-- **Mid-term improvement:** Add more keyword synonyms and test ambiguous/mixed queries.
+A supervised prediction problem uses input features to predict a labeled target.
+In this dataset, each row is a labeled wine sample and `quality` is the label.
+The remaining columns are candidate inputs. This lab stops before model training
+because the objective is data gathering and loading.
