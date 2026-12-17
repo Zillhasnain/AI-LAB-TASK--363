@@ -1,0 +1,125 @@
+Dataset identifier/source:
+https://www.kaggle.com/datasets/uciml/red-wine-quality-cortez-et-al-2009
+Raw file: /root/AI-LAB-TASK--363/Task_Week_09/winequality-red.csv
+Prediction target: quality
+
+Shape (rows, columns):
+(1599, 12)
+
+Columns:
+['fixed acidity', 'volatile acidity', 'citric acid', 'residual sugar', 'chlorides', 'free sulfur dioxide', 'total sulfur dioxide', 'density', 'pH', 'sulphates', 'alcohol', 'quality']
+
+Data types:
+fixed acidity           float64
+volatile acidity        float64
+citric acid             float64
+residual sugar          float64
+chlorides               float64
+free sulfur dioxide     float64
+total sulfur dioxide    float64
+density                 float64
+pH                      float64
+sulphates               float64
+alcohol                 float64
+quality                   int64
+dtype: object
+
+DataFrame info:
+<class 'pandas.DataFrame'>
+RangeIndex: 1599 entries, 0 to 1598
+Data columns (total 12 columns):
+ #   Column                Non-Null Count  Dtype  
+---  ------                --------------  -----  
+ 0   fixed acidity         1599 non-null   float64
+ 1   volatile acidity      1599 non-null   float64
+ 2   citric acid           1599 non-null   float64
+ 3   residual sugar        1599 non-null   float64
+ 4   chlorides             1599 non-null   float64
+ 5   free sulfur dioxide   1599 non-null   float64
+ 6   total sulfur dioxide  1599 non-null   float64
+ 7   density               1599 non-null   float64
+ 8   pH                    1599 non-null   float64
+ 9   sulphates             1599 non-null   float64
+ 10  alcohol               1599 non-null   float64
+ 11  quality               1599 non-null   int64  
+dtypes: float64(11), int64(1)
+memory usage: 150.0 KB
+
+Descriptive statistics:
+       fixed acidity  volatile acidity  citric acid  residual sugar    chlorides  free sulfur dioxide  total sulfur dioxide      density           pH    sulphates      alcohol      quality
+count    1599.000000       1599.000000  1599.000000     1599.000000  1599.000000          1599.000000           1599.000000  1599.000000  1599.000000  1599.000000  1599.000000  1599.000000
+mean        8.319637          0.527821     0.270976        2.538806     0.087467            15.874922             46.467792     0.996747     3.311113     0.658149    10.422983     5.636023
+std         1.741096          0.179060     0.194801        1.409928     0.047065            10.460157             32.895324     0.001887     0.154386     0.169507     1.065668     0.807569
+min         4.600000          0.120000     0.000000        0.900000     0.012000             1.000000              6.000000     0.990070     2.740000     0.330000     8.400000     3.000000
+25%         7.100000          0.390000     0.090000        1.900000     0.070000             7.000000             22.000000     0.995600     3.210000     0.550000     9.500000     5.000000
+50%         7.900000          0.520000     0.260000        2.200000     0.079000            14.000000             38.000000     0.996750     3.310000     0.620000    10.200000     6.000000
+75%         9.200000          0.640000     0.420000        2.600000     0.090000            21.000000             62.000000     0.997835     3.400000     0.730000    11.100000     6.000000
+max        15.900000          1.580000     1.000000       15.500000     0.611000            72.000000            289.000000     1.003690     4.010000     2.000000    14.900000     8.000000
+
+Missing-value counts:
+fixed acidity           0
+volatile acidity        0
+citric acid             0
+residual sugar          0
+chlorides               0
+free sulfur dioxide     0
+total sulfur dioxide    0
+density                 0
+pH                      0
+sulphates               0
+alcohol                 0
+quality                 0
+dtype: int64
+Total missing values: 0
+
+Duplicate rows:
+240
+
+Numeric/categorical column summary:
+Numeric (12): ['fixed acidity', 'volatile acidity', 'citric acid', 'residual sugar', 'chlorides', 'free sulfur dioxide', 'total sulfur dioxide', 'density', 'pH', 'sulphates', 'alcohol', 'quality']
+Categorical (0): []
+
+IQR unusual-value counts:
+fixed acidity            49
+volatile acidity         19
+citric acid               1
+residual sugar          155
+chlorides               112
+free sulfur dioxide      30
+total sulfur dioxide     55
+density                  45
+pH                       35
+sulphates                59
+alcohol                  13
+quality                  28
+
+Quality value counts:
+quality
+3     10
+4     53
+5    681
+6    638
+7    199
+8     18
+Name: count, dtype: int64
+
+Saved plot: /root/AI-LAB-TASK--363/Task_Week_10/quality_distribution.png
+
+Preprocessing summary:
+Raw rows: 1599
+Exact duplicate rows removed: 240
+Rows after duplicate removal: 1359
+Missing-value strategy: no action; the raw data contains no missing values.
+Data-type strategy: all 12 columns remain numeric; no conversion or encoding was needed.
+Duplicate strategy: exact duplicate rows removed using drop_duplicates().
+Outlier strategy: no outlier rows removed because IQR flags are not proof of error.
+Feature matrix shape (before encoding): (1359, 11)
+Target vector shape: (1359,)
+Saved processed CSV: /root/AI-LAB-TASK--363/Task_Week_10/winequality-red-processed.csv
+
+Edge-case verification:
+Processed duplicate rows: 0
+Processed missing values: 0
+Processed columns: ['fixed acidity', 'volatile acidity', 'citric acid', 'residual sugar', 'chlorides', 'free sulfur dioxide', 'total sulfur dioxide', 'density', 'pH', 'sulphates', 'alcohol', 'quality']
+Target dtype: int64
+All edge-case checks passed.

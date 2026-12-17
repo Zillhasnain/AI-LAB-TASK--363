@@ -1,0 +1,51 @@
+Dataset: Red Wine Quality (same dataset used in Lab 9)
+Raw file: Task_Week_09/winequality-red.csv
+Source: https://www.kaggle.com/datasets/uciml/red-wine-quality-cortez-et-al-2009
+Prediction target: quality
+
+Before preprocessing
+--------------------
+Rows: 1599
+Columns: 12
+Missing values: 0
+Exact duplicate rows: 240
+Data types: 11 float64 feature columns and 1 int64 target column
+Categorical columns: 0
+
+Preprocessing decisions
+-----------------------
+1. Duplicate removal
+   Action: removed rows for which every column was exactly duplicated.
+   Reason: exact duplicate records can overweight identical observations during
+   later model training.
+   Before/after: 1599 -> 1359 rows; 240 rows removed.
+
+2. Missing values
+   Action: no imputation or row removal.
+   Reason: the missing-value count is zero, so changing values or deleting rows
+   would be unjustified.
+
+3. Data types
+   Action: no type correction was required.
+   Reason: all 11 input features are floats and quality is an integer score.
+   The quality target is kept integer-valued for the regression task.
+
+4. Categorical encoding
+   Action: no encoding.
+   Reason: the dataset has no categorical columns.
+
+5. Outlier handling
+   Action: no rows removed.
+   Reason: IQR analysis identified unusual values, but these may represent real
+   high-alcohol or high-sugar wines. Without a domain rule or evidence of
+   measurement error, deleting them would be unjustified.
+
+After preprocessing
+-------------------
+Rows: 1359
+Columns: 12
+Missing values: 0
+Exact duplicate rows: 0
+Feature matrix: 1359 rows x 11 columns
+Target vector: 1359 rows
+Processed file: Task_Week_10/winequality-red-processed.csv
